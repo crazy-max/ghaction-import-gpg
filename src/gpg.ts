@@ -41,7 +41,7 @@ const gpgConnectAgent = async (command: string): Promise<string> => {
 };
 
 export const getHome = async (): Promise<string> => {
-  let homedir = '';
+  let homedir: string;
   if (process.env.GNUPGHOME) {
     homedir = process.env.GNUPGHOME;
   } else if (os.platform() == 'win32' && !process.env.HOME && process.env.USERPROFILE) {

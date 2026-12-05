@@ -2,6 +2,9 @@
   "compilerOptions": {
     "module": "nodenext",
     "moduleResolution": "nodenext",
+    "types": ["node"],
+    "strict": false,
+    "skipLibCheck": true,
     "esModuleInterop": true,
     "newLine": "lf",
     "outDir": "./lib",
