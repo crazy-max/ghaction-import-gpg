@@ -44,14 +44,8 @@ export the GPG private key as an ASCII armored version to your clipboard:
 # macOS
 gpg --armor --export-secret-key joe@foo.bar | pbcopy
 
-# Ubuntu (assuming GNU base64)
-gpg --armor --export-secret-key joe@foo.bar -w0 | xclip
-
-# Arch
+# Ubuntu, Arch, and FreeBSD (X11)
 gpg --armor --export-secret-key joe@foo.bar | xclip -selection clipboard -i
-
-# FreeBSD (assuming BSD base64)
-gpg --armor --export-secret-key joe@foo.bar | xclip
 ```
 
 Paste your clipboard as a [`secret`](https://help.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets)
