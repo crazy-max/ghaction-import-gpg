@@ -94,9 +94,6 @@ async function run(): Promise<void> {
     });
 
     if (inputs.gitUserSigningkey) {
-      core.info('Setting GPG signing keyID for this Git repository');
-      await git.setConfig('user.signingkey', inputs.fingerprint ? `${fingerprint}!` : privateKey.keyID, inputs.gitConfigGlobal);
-
       const userEmail = inputs.gitCommitterEmail || privateKey.email;
       const userName = inputs.gitCommitterName || privateKey.name;
 
@@ -104,6 +101,9 @@ async function run(): Promise<void> {
         core.setFailed(`Committer email "${inputs.gitCommitterEmail}" (name: "${inputs.gitCommitterName}") does not match GPG private key email "${privateKey.email}" (name: "${privateKey.name}")`);
         return;
       }
+
+      core.info('Setting GPG signing keyID for this Git repository');
+      await git.setConfig('user.signingkey', inputs.fingerprint ? `${fingerprint}!` : privateKey.keyID, inputs.gitConfigGlobal);
 
       core.info(`Configuring Git committer (${userName} <${userEmail}>)`);
       await git.setConfig('user.name', userName, inputs.gitConfigGlobal);
