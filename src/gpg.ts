@@ -126,53 +126,37 @@ export const importKey = async (key: string, saveCleanup?: (cleanup: KeyCleanup)
 };
 
 export const getKeygrips = async (fingerprint: string): Promise<Array<string>> => {
-  return await exec
-    .getExecOutput('gpg', ['--batch', '--with-colons', '--with-keygrip', '--list-secret-keys', fingerprint], {
-      ignoreReturnCode: true,
-      silent: true
-    })
-    .then(res => {
-      const keygrips: Array<string> = [];
-      for (const line of res.stdout.replace(/\r/g, '').trim().split(/\n/g)) {
-        if (line.startsWith('grp')) {
-          keygrips.push(line.replace(/(grp|:)/g, '').trim());
-        }
-      }
-      return keygrips;
-    });
-};
-
-export const parseKeygripFromGpgColonsOutput = (output: string, fingerprint: string): string => {
-  let keygrip = '';
-  let fingerPrintFound = false;
-  const lines = output.replace(/\r/g, '').trim().split(/\n/g);
-
-  for (const line of lines) {
-    if (line.startsWith(`fpr:`) && line.split(':')[9] === fingerprint.toUpperCase()) {
-      // We reach the record with the matching fingerprint.
-      // The next keygrip record is the keygrip for this fingerprint.
-      fingerPrintFound = true;
-      continue;
-    }
-
-    if (line.startsWith('grp:') && fingerPrintFound) {
-      keygrip = line.replace(/(grp|:)/g, '').trim();
-      break;
-    }
+  const {stdout} = await runGpg(['--batch', '--with-colons', '--with-keygrip', '--list-secret-keys', fingerprint]);
+  const keygrips = stdout
+    .split(/\r?\n/)
+    .filter(line => line.startsWith('grp:'))
+    .map(line => line.split(':')[9]);
+  if (!keygrips.length || keygrips.some(grip => !grip)) {
+    throw new Error(`No keygrip found for fingerprint ${fingerprint}`);
   }
-
-  return keygrip;
+  return keygrips;
 };
 
 export const getKeygrip = async (fingerprint: string): Promise<string> => {
-  return await exec
-    .getExecOutput('gpg', ['--batch', '--with-colons', '--with-keygrip', '--list-secret-keys', fingerprint], {
-      ignoreReturnCode: true,
-      silent: true
-    })
-    .then(res => {
-      return parseKeygripFromGpgColonsOutput(res.stdout, fingerprint);
-    });
+  const {stdout} = await runGpg(['--batch', '--with-colons', '--with-keygrip', '--list-secret-keys', fingerprint]);
+  const keygrip = parseKeygripFromGpgColonsOutput(stdout, fingerprint);
+  if (!keygrip) {
+    throw new Error(`No keygrip found for fingerprint ${fingerprint}`);
+  }
+  return keygrip;
+};
+
+export const parseKeygripFromGpgColonsOutput = (output: string, fingerprint: string): string => {
+  let matchesFingerprint = false;
+  for (const line of output.split(/\r?\n/)) {
+    const fields = line.split(':');
+    if (fields[0] === 'fpr') {
+      matchesFingerprint = fields[9] === fingerprint.toUpperCase();
+    } else if (fields[0] === 'grp' && matchesFingerprint) {
+      return fields[9] || '';
+    }
+  }
+  return '';
 };
 
 export const configureAgent = async (homedir: string, config: string): Promise<void> => {
