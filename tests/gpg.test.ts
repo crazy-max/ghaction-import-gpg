@@ -1,11 +1,14 @@
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {execFileSync} from 'node:child_process';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import * as exec from '@actions/exec';
 
 import * as gpg from '../src/gpg';
 import {parseKeygripFromGpgColonsOutput} from '../src/gpg';
+
+vi.mock('@actions/exec', {spy: true});
 
 const fixturesDir = path.join(__dirname, 'fixtures');
 
@@ -37,6 +40,28 @@ const userInfos = [
     keygrips: ['F5C3ABFAAB36B427FD98C4EDD0387E08EA1E8092', 'DEE0FC98F441519CA5DE5D79773CB29009695FEB']
   }
 ];
+
+describe.each(['getKeygrips', 'getKeygrip'] as const)('%s', name => {
+  const lookup = gpg[name];
+  const fingerprint = userInfos[0].fingerprint;
+
+  it('propagates the GnuPG listing error', async () => {
+    vi.mocked(exec.getExecOutput).mockResolvedValueOnce({exitCode: 2, stdout: '', stderr: 'gpg: error reading keyring'});
+    await expect(lookup(fingerprint)).rejects.toThrow('gpg: error reading keyring');
+  });
+
+  it.each(['', `fpr:::::::::${fingerprint}:\ngrp::::::::::\ngrp:::::::::${userInfos[0].keygrips[1]}:`])('reports the fingerprint when a keygrip is missing (case %#)', async stdout => {
+    vi.mocked(exec.getExecOutput).mockResolvedValueOnce({exitCode: 0, stdout, stderr: ''});
+    await expect(lookup(fingerprint)).rejects.toThrow(`No keygrip found for fingerprint ${fingerprint}`);
+  });
+});
+
+it('does not use a different subkey when the matching fingerprint has no keygrip', async () => {
+  const {fingerprints, keygrips} = userInfos[0];
+  const stdout = [`fpr:::::::::${fingerprints[0]}:`, `fpr:::::::::${fingerprints[1]}:`, `grp:::::::::${keygrips[1]}:`].join('\n');
+  vi.mocked(exec.getExecOutput).mockResolvedValueOnce({exitCode: 0, stdout, stderr: ''});
+  await expect(gpg.getKeygrip(fingerprints[0])).rejects.toThrow(`No keygrip found for fingerprint ${fingerprints[0]}`);
+});
 
 describe('getVersion', () => {
   it('returns GnuPG and libgcrypt version', async () => {
