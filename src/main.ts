@@ -25,7 +25,7 @@ async function run(): Promise<void> {
       core.info(`Homedir    : ${dirs.homedir}`);
     });
 
-    const privateKey = await openpgp.readPrivateKey(inputs.gpgPrivateKey);
+    const privateKey = await openpgp.readPrivateKey(inputs.gpgPrivateKey, inputs.fingerprint);
     await core.group(`GPG private key info`, async () => {
       core.info(`Fingerprint  : ${privateKey.fingerprint}`);
       core.info(`KeyID        : ${privateKey.keyID}`);
@@ -34,10 +34,7 @@ async function run(): Promise<void> {
       core.info(`CreationTime : ${privateKey.creationTime}`);
     });
 
-    let fingerprint = privateKey.fingerprint;
-    if (inputs.fingerprint) {
-      fingerprint = inputs.fingerprint;
-    }
+    const fingerprint = inputs.fingerprint || privateKey.fingerprint;
 
     await core.group(`Fingerprint to use`, async () => {
       core.info(fingerprint);
@@ -98,7 +95,7 @@ async function run(): Promise<void> {
 
     if (inputs.gitUserSigningkey) {
       core.info('Setting GPG signing keyID for this Git repository');
-      await git.setConfig('user.signingkey', privateKey.keyID, inputs.gitConfigGlobal);
+      await git.setConfig('user.signingkey', inputs.fingerprint ? `${fingerprint}!` : privateKey.keyID, inputs.gitConfigGlobal);
 
       const userEmail = inputs.gitCommitterEmail || privateKey.email;
       const userName = inputs.gitCommitterName || privateKey.name;
