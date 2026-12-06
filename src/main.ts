@@ -34,8 +34,6 @@ async function run(): Promise<void> {
       core.info(`CreationTime : ${privateKey.creationTime}`);
     });
 
-    stateHelper.setFingerprint(privateKey.fingerprint);
-
     let fingerprint = privateKey.fingerprint;
     if (inputs.fingerprint) {
       fingerprint = inputs.fingerprint;
@@ -46,7 +44,7 @@ async function run(): Promise<void> {
     });
 
     await core.group(`Importing GPG private key`, async () => {
-      await gpg.importKey(inputs.gpgPrivateKey).then(stdout => {
+      await gpg.importKey(inputs.gpgPrivateKey, stateHelper.saveKeyCleanup).then(stdout => {
         core.info(stdout);
       });
     });
@@ -133,14 +131,17 @@ async function run(): Promise<void> {
 }
 
 async function cleanup(): Promise<void> {
-  if (stateHelper.fingerprint.length <= 0) {
-    core.debug('Primary key fingerprint is not defined. Skipping cleanup.');
+  if (!stateHelper.keyCleanup) {
     return;
   }
+  const keys: gpg.KeyCleanup = JSON.parse(stateHelper.keyCleanup);
+  process.env.GNUPGHOME = keys.homedir;
   try {
-    core.info(`Removing key ${stateHelper.fingerprint}`);
-    await gpg.deleteKey(stateHelper.fingerprint);
-
+    await gpg.deleteImportedKeys(keys);
+  } catch (error) {
+    core.warning(error.message);
+  }
+  try {
     core.info('Killing GnuPG agent');
     await gpg.killAgent();
   } catch (error) {

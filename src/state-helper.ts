@@ -1,10 +1,12 @@
 import * as core from '@actions/core';
 
-export const IsPost = !!process.env['STATE_isPost'];
-export const fingerprint = process.env['STATE_fingerprint'] || '';
+import type {KeyCleanup} from './gpg.js';
 
-export function setFingerprint(fingerprint: string) {
-  core.saveState('fingerprint', fingerprint);
+export const IsPost = !!process.env['STATE_isPost'];
+export const keyCleanup = core.getState('keyCleanup');
+
+export function saveKeyCleanup(cleanup: KeyCleanup) {
+  core.saveState('keyCleanup', JSON.stringify(cleanup));
 }
 
 if (!IsPost) {

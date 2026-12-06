@@ -4,7 +4,8 @@ import * as path from 'node:path';
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ghaction-import-gpg-'));
 
-process.env = Object.assign({}, process.env, {
+Object.assign(process.env, {
+  GNUPGHOME: tmpDir,
   TEMP: tmpDir,
   RUNNER_TEMP: path.join(tmpDir, 'runner-temp'),
   RUNNER_TOOL_CACHE: path.join(tmpDir, 'runner-tool-cache')

@@ -31,7 +31,7 @@ ___
 * Works on Linux, macOS and Windows [virtual environments](https://help.github.com/en/articles/virtual-environments-for-github-actions#supported-virtual-environments-and-hardware-resources)
 * Allow seeding the internal cache of `gpg-agent` with provided passphrase
 * Signing-only subkeys support
-* Purge imported GPG key, cache information and kill agent from runner
+* Remove newly imported keys and stop the GnuPG agent during cleanup
 * (Git) Enable signing for Git commits, tags and pushes
 * (Git) Configure and check committer info against GPG key
 

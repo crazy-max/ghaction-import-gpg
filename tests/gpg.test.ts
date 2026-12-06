@@ -1,5 +1,7 @@
 import {describe, expect, it} from 'vitest';
+import {execFileSync} from 'node:child_process';
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 
 import * as gpg from '../src/gpg';
@@ -124,15 +126,45 @@ for (const userInfo of userInfos) {
         await expect(gpg.setTrustLevel(userInfo.keyID, '5')).resolves.toBeUndefined();
       });
     });
-
-    describe('deleteKey', () => {
-      it('removes key from GnuPG', async () => {
-        await gpg.importKey(userInfo.pgp);
-        await expect(gpg.deleteKey(userInfo.primary_key_fingerprint)).resolves.toBeUndefined();
-      });
-    });
   });
 }
+
+describe('deleteImportedKeys', () => {
+  describe.each(userInfos)('$key', key => {
+    it.each(['absent', 'public', 'secret'])('preserves the original %s key state', async initial => {
+      const other = userInfos.find(info => info !== key)!;
+      const gnupg = (...args: string[]) => execFileSync('gpg', ['--batch', ...args], {encoding: 'utf8'});
+      const home = fs.mkdtempSync(path.join(os.tmpdir(), 'cleanup-'));
+      const previousHome = process.env.GNUPGHOME;
+      process.env.GNUPGHOME = home;
+      try {
+        await gpg.importKey(other.pgp);
+        if (initial !== 'absent') {
+          await gpg.importKey(key.pgp);
+        }
+        if (initial === 'public') {
+          gnupg('--yes', '--delete-secret-keys', key.primary_key_fingerprint);
+        }
+        let cleanup: gpg.KeyCleanup;
+        await gpg.importKey(key.pgp, state => {
+          cleanup = state;
+        });
+        expect(gnupg('--list-secret-keys', '--with-colons')).toContain(key.fingerprint);
+        await gpg.deleteImportedKeys(JSON.parse(JSON.stringify(cleanup!)));
+        expect(gnupg('--list-secret-keys', '--with-colons')).toContain(other.primary_key_fingerprint);
+        expect(gnupg('--list-keys', '--with-colons').includes(key.fingerprint)).toBe(initial !== 'absent');
+        expect(gnupg('--list-secret-keys', '--with-colons').includes(key.fingerprint)).toBe(initial === 'secret');
+      } finally {
+        try {
+          await gpg.killAgent();
+        } finally {
+          process.env.GNUPGHOME = previousHome;
+          fs.rmSync(home, {recursive: true, force: true, maxRetries: 3});
+        }
+      }
+    });
+  });
+});
 
 describe('killAgent', () => {
   it('kills GnuPG agent', async () => {
