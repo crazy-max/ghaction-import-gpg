@@ -173,17 +173,7 @@ export const presetPassphrase = async (keygrip: string, passphrase: string): Pro
 };
 
 export const setTrustLevel = async (keyID: string, trust: string): Promise<void> => {
-  await exec
-    .getExecOutput('gpg', ['--batch', '--no-tty', '--command-fd', '0', '--edit-key', keyID], {
-      ignoreReturnCode: true,
-      silent: true,
-      input: Buffer.from(`trust\n${trust}\ny\nquit\n`)
-    })
-    .then(res => {
-      if (res.stderr.length > 0 && res.exitCode != 0) {
-        throw new Error(res.stderr);
-      }
-    });
+  await runGpg(['--batch', '--no-tty', '--command-fd', '0', '--edit-key', keyID], Buffer.from(`trust\n${trust}\ny\nquit\n`));
 };
 
 export const deleteImportedKeys = async (cleanup: KeyCleanup): Promise<void> => {

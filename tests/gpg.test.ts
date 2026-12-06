@@ -63,6 +63,11 @@ it('does not use a different subkey when the matching fingerprint has no keygrip
   await expect(gpg.getKeygrip(fingerprints[0])).rejects.toThrow(`No keygrip found for fingerprint ${fingerprints[0]}`);
 });
 
+it('propagates a trust command failure with empty stderr', async () => {
+  vi.mocked(exec.getExecOutput).mockResolvedValueOnce({exitCode: 2, stdout: '', stderr: ''});
+  await expect(gpg.setTrustLevel(userInfos[0].keyID, '5')).rejects.toThrow('gpg exited with code 2');
+});
+
 describe('getVersion', () => {
   it('returns GnuPG and libgcrypt version', async () => {
     await gpg.getVersion().then(version => {
@@ -145,10 +150,12 @@ for (const userInfo of userInfos) {
     });
 
     describe('setTrustLevel', () => {
-      it('set trust level', async () => {
+      it.each(['1', '2', '3', '4', '5'])('sets ownertrust for level %s', async level => {
         await gpg.importKey(userInfo.pgp);
-        await gpg.configureAgent(await gpg.getHome(), gpg.agentConfig);
-        await expect(gpg.setTrustLevel(userInfo.keyID, '5')).resolves.toBeUndefined();
+        await gpg.setTrustLevel(userInfo.keyID, level);
+        const ownertrust = execFileSync('gpg', ['--export-ownertrust'], {encoding: 'utf8'});
+        // GnuPG exports ownertrust as 2 through 6 for menu choices 1 through 5.
+        expect(ownertrust.split(/\r?\n/)).toContain(`${userInfo.primary_key_fingerprint}:${Number(level) + 1}:`);
       });
     });
   });
