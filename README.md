@@ -119,8 +119,9 @@ jobs:
 
 ### Use a subkey
 
-With the input `fingerprint`, you can specify which one of the subkeys in a GPG
-key you want to use for signing.
+Use `fingerprint` to select a subkey from the supplied GPG key. When
+`git_user_signingkey` is enabled, select a signing-capable key. Git uses
+that exact key even if a newer signing subkey is available.
 
 ```yaml
 name: import-gpg

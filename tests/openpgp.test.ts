@@ -31,6 +31,10 @@ const userInfos = [
   }
 ];
 
+it('rejects a fingerprint belonging to a different key', async () => {
+  await expect(openpgp.readPrivateKey(userInfos[0].pgp, userInfos[1].fingerprint)).rejects.toThrow('does not belong to the supplied GPG key');
+});
+
 for (const userInfo of userInfos) {
   // eslint-disable-next-line vitest/valid-title
   describe(userInfo.key, () => {

@@ -14,10 +14,14 @@ export interface KeyPair {
   privateKey: string;
 }
 
-export const readPrivateKey = async (key: string): Promise<PrivateKey> => {
+export const readPrivateKey = async (key: string, fingerprint?: string): Promise<PrivateKey> => {
   const privateKey = await openpgp.readKey({
     armoredKey: (await isArmored(key)) ? key : Buffer.from(key, 'base64').toString()
   });
+
+  if (fingerprint && !privateKey.getKeys().some(candidate => candidate.getFingerprint().toUpperCase() === fingerprint.toUpperCase())) {
+    throw new Error(`Fingerprint ${fingerprint} does not belong to the supplied GPG key`);
+  }
 
   const address = await privateKey.getPrimaryUser().then(primaryUser => {
     return addressparser(primaryUser.user.userID?.userID)[0];
