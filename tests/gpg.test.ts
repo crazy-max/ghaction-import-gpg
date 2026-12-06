@@ -56,6 +56,10 @@ describe('getDirs', () => {
 });
 
 describe('configureAgent', () => {
+  it('rejects when the configuration cannot be written', async () => {
+    await expect(gpg.configureAgent(__filename, gpg.agentConfig)).rejects.toThrow();
+  });
+
   it('configures GnuPG agent', async () => {
     await expect(gpg.configureAgent(await gpg.getHome(), gpg.agentConfig)).resolves.toBeUndefined();
   });
@@ -93,7 +97,7 @@ for (const userInfo of userInfos) {
       it('returns the keygrip for a given fingerprint', async () => {
         await gpg.importKey(userInfo.pgp);
         for (const {idx, fingerprint} of userInfo.fingerprints.map((fingerprint, idx) => ({idx, fingerprint}))) {
-          await gpg.getKeygrip(fingerprint).then(keygrip => {
+          await gpg.getKeygrip(fingerprint.toLowerCase()).then(keygrip => {
             expect(keygrip.length).toEqual(userInfo.keygrips[idx].length);
             expect(keygrip).toEqual(userInfo.keygrips[idx]);
           });
@@ -117,9 +121,7 @@ for (const userInfo of userInfos) {
       it('set trust level', async () => {
         await gpg.importKey(userInfo.pgp);
         await gpg.configureAgent(await gpg.getHome(), gpg.agentConfig);
-        expect(() => {
-          gpg.setTrustLevel(userInfo.keyID, '5');
-        }).not.toThrow();
+        await expect(gpg.setTrustLevel(userInfo.keyID, '5')).resolves.toBeUndefined();
       });
     });
 

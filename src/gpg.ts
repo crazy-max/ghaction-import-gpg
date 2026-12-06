@@ -175,7 +175,7 @@ export const parseKeygripFromGpgColonsOutput = (output: string, fingerprint: str
   const lines = output.replace(/\r/g, '').trim().split(/\n/g);
 
   for (const line of lines) {
-    if (line.startsWith(`fpr:`) && line.includes(`:${fingerprint}:`)) {
+    if (line.startsWith(`fpr:`) && line.split(':')[9] === fingerprint.toUpperCase()) {
       // We reach the record with the matching fingerprint.
       // The next keygrip record is the keygrip for this fingerprint.
       fingerPrintFound = true;
@@ -204,9 +204,7 @@ export const getKeygrip = async (fingerprint: string): Promise<string> => {
 
 export const configureAgent = async (homedir: string, config: string): Promise<void> => {
   const gpgAgentConf = path.join(homedir, 'gpg-agent.conf');
-  await fs.writeFile(gpgAgentConf, config, function (err) {
-    if (err) throw err;
-  });
+  await fs.promises.writeFile(gpgAgentConf, config);
   await gpgConnectAgent('RELOADAGENT');
 };
 
