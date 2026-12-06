@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import * as core from '@actions/core';
 import * as exec from '@actions/exec';
 
 import * as openpgp from './openpgp.js';
@@ -23,7 +24,8 @@ export interface Dirs {
 
 const gpgConnectAgent = async (command: string): Promise<string> => {
   return await exec
-    .getExecOutput(`gpg-connect-agent "${command}" /bye`, [], {
+    .getExecOutput('gpg-connect-agent', [], {
+      input: Buffer.from(`${command}\n/bye\n`),
       ignoreReturnCode: true,
       silent: true
     })
@@ -210,6 +212,7 @@ export const configureAgent = async (homedir: string, config: string): Promise<v
 
 export const presetPassphrase = async (keygrip: string, passphrase: string): Promise<string> => {
   const hexPassphrase: string = Buffer.from(passphrase, 'utf8').toString('hex').toUpperCase();
+  core.setSecret(hexPassphrase);
   await gpgConnectAgent(`PRESET_PASSPHRASE ${keygrip} -1 ${hexPassphrase}`);
   return await gpgConnectAgent(`KEYINFO ${keygrip}`);
 };
