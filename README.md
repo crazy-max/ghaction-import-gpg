@@ -80,6 +80,9 @@ jobs:
 
 ### Sign commits
 
+To let GitHub verify commits signed by this workflow,
+[add the corresponding public GPG key to your GitHub account](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account).
+
 ```yaml
 name: import-gpg
 
