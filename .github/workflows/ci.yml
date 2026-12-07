@@ -48,10 +48,10 @@ jobs:
     steps:
       -
         name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
       -
         name: GPG conf
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -65,7 +65,7 @@ jobs:
             });
       -
         name: Get test key and passphrase
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         id: test
         env:
           INPUT_KEY: ${{ matrix.key }}
@@ -77,7 +77,7 @@ jobs:
             core.setOutput('passphrase', fs.readFileSync(`tests/fixtures/${inpKey}.pass`, {encoding: 'utf8'}));
       -
         name: Import GPG
-        uses: ./
+        uses: $/
         with:
           gpg_private_key: ${{ steps.test.outputs.pgp }}
           passphrase: ${{ steps.test.outputs.passphrase }}
@@ -112,10 +112,10 @@ jobs:
     steps:
       -
         name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
       -
         name: Get test key and passphrase
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         id: test
         env:
           INPUT_KEY: ${{ matrix.key }}
@@ -127,7 +127,7 @@ jobs:
             core.setOutput('passphrase', fs.readFileSync(`tests/fixtures/${inpKey}.pass`, {encoding: 'utf8'}));
       -
         name: Import GPG
-        uses: ./
+        uses: $/
         with:
           gpg_private_key: ${{ steps.test.outputs.pgp-base64 }}
           passphrase: ${{ steps.test.outputs.passphrase }}
@@ -158,10 +158,10 @@ jobs:
     steps:
       -
         name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
       -
         name: GPG conf
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -175,7 +175,7 @@ jobs:
             });
       -
         name: Get test key and passphrase
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9.0.0
         id: test
         env:
           INPUT_KEY: ${{ matrix.key }}
@@ -188,7 +188,7 @@ jobs:
       -
         name: Import GPG
         id: import_gpg
-        uses: ./
+        uses: $/
         with:
           gpg_private_key: ${{ steps.test.outputs.pgp }}
           passphrase: ${{ steps.test.outputs.passphrase }}
