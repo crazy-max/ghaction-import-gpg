@@ -40,7 +40,7 @@ inputs:
     description: 'Commit author''s name'
     required: false
   git_committer_email:
-    description: 'Commit author''s email'
+    description: 'Committer email from a valid GPG user ID'
     required: false
   workdir:
     description: 'Working directory (below repository root)'

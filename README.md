@@ -202,7 +202,7 @@ The following inputs can be used as `step.with` keys:
 | `git_tag_gpgsign`     | Bool   | Sign all tags automatically. (default `false`)                                             |
 | `git_push_gpgsign`    | String | Sign all pushes automatically. (default `if-asked`)                                        |
 | `git_committer_name`  | String | Set commit author's name (defaults to the name associated with the GPG key)                |
-| `git_committer_email` | String | Set commit author's email (defaults to the email address associated with the GPG key)      |
+| `git_committer_email` | String | Committer email from a valid GPG user ID (defaults to the primary user ID's email)         |
 | `workdir`             | String | Working directory (below repository root) (default `.`)                                    |
 | `fingerprint`         | String | Specific fingerprint to use (subkey)                                                       |
 
