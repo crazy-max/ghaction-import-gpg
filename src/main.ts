@@ -97,8 +97,8 @@ async function run(): Promise<void> {
       const userEmail = inputs.gitCommitterEmail || privateKey.email;
       const userName = inputs.gitCommitterName || privateKey.name;
 
-      if (userEmail != privateKey.email) {
-        core.setFailed(`Committer email "${inputs.gitCommitterEmail}" (name: "${inputs.gitCommitterName}") does not match GPG private key email "${privateKey.email}" (name: "${privateKey.name}")`);
+      if (!(await privateKey.hasEmail(userEmail))) {
+        core.setFailed(`Committer email "${userEmail}" does not match any valid user ID on the GPG key`);
         return;
       }
 

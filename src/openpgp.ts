@@ -6,6 +6,7 @@ export interface PrivateKey {
   keyID: string;
   name: string;
   email: string;
+  hasEmail(email: string): Promise<boolean>;
   creationTime: Date;
 }
 
@@ -32,6 +33,18 @@ export const readPrivateKey = async (key: string, fingerprint?: string): Promise
     keyID: privateKey.getKeyID().toHex().toUpperCase(),
     name: address.name,
     email: address.address,
+    async hasEmail(email) {
+      if (email === address.address) {
+        return true;
+      }
+      // Filtering by email also verifies the matching UID's self-certification and revocation status.
+      try {
+        await privateKey.getPrimaryUser(undefined, {email});
+        return true;
+      } catch {
+        return false;
+      }
+    },
     creationTime: privateKey.getCreationTime()
   };
 };

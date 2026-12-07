@@ -9,7 +9,10 @@ it('signs a Git commit with the requested older signing subkey', async () => {
   const {privateKey} = await generateKey({
     type: 'ecc',
     curve: 'curve25519Legacy',
-    userIDs: [{name: 'Signing Test', email: 'signer@example.com'}],
+    userIDs: [
+      {name: 'Signing Test', email: 'signer@example.com'},
+      {name: 'Signing Test', email: 'secondary@example.com'}
+    ],
     date: new Date('2024-01-01'),
     subkeys: [
       {sign: true, date: new Date('2024-01-02')},
@@ -35,6 +38,7 @@ it('signs a Git commit with the requested older signing subkey', async () => {
         GITHUB_OUTPUT: '',
         INPUT_GPG_PRIVATE_KEY: privateKey.armor(),
         INPUT_FINGERPRINT: fingerprint,
+        INPUT_GIT_COMMITTER_EMAIL: 'secondary@example.com',
         INPUT_GIT_USER_SIGNINGKEY: 'true',
         INPUT_GIT_COMMIT_GPGSIGN: 'true',
         INPUT_GIT_TAG_GPGSIGN: 'false',
@@ -43,6 +47,7 @@ it('signs a Git commit with the requested older signing subkey', async () => {
     });
     git('commit', '--allow-empty', '-m', 'Verify signing subkey');
     expect(git('log', '-1', '--format=%GF')).toBe(fingerprint.toUpperCase());
+    expect(git('log', '-1', '--format=%ce')).toBe('secondary@example.com');
   } finally {
     execFileSync('gpgconf', ['--kill', 'all'], {env});
     fs.rmSync(cwd, {recursive: true, force: true, maxRetries: 3});
@@ -74,7 +79,7 @@ it.each(['--local', '--global'])(
         }
       });
       expect(result.status).toBe(1);
-      expect(result.stdout.includes('does not match GPG private key email')).toBe(true);
+      expect(result.stdout).toContain('does not match any valid user ID on the GPG key');
       expect(git('config', scope, '--get', 'user.signingkey')).toBe('original-signing-key');
     } finally {
       execFileSync('gpgconf', ['--kill', 'all'], {env});
