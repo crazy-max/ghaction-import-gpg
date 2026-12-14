@@ -5,7 +5,7 @@ __metadata:
   version: 10
   cacheKey: 10
 
-"@actions/core@npm:^3.0.1":
+"@actions/core@npm:3.0.1":
   version: 3.0.1
   resolution: "@actions/core@npm:3.0.1"
   dependencies:
@@ -15,7 +15,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@actions/exec@npm:^3.0.0":
+"@actions/exec@npm:3.0.0, @actions/exec@npm:^3.0.0":
   version: 3.0.0
   resolution: "@actions/exec@npm:3.0.0"
   dependencies:
@@ -350,7 +350,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eslint/js@npm:^10.0.1":
+"@eslint/js@npm:10.0.1":
   version: 10.0.1
   resolution: "@eslint/js@npm:10.0.1"
   peerDependencies:
@@ -891,7 +891,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/addressparser@npm:^1.0.3":
+"@types/addressparser@npm:1.0.3":
   version: 1.0.3
   resolution: "@types/addressparser@npm:1.0.3"
   dependencies:
@@ -947,7 +947,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^24.19.4":
+"@types/node@npm:24.19.4":
   version: 24.19.4
   resolution: "@types/node@npm:24.19.4"
   dependencies:
@@ -956,7 +956,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/eslint-plugin@npm:^8.74.0":
+"@typescript-eslint/eslint-plugin@npm:8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/eslint-plugin@npm:8.74.0"
   dependencies:
@@ -976,7 +976,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/parser@npm:^8.74.0":
+"@typescript-eslint/parser@npm:8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/parser@npm:8.74.0"
   dependencies:
@@ -1095,7 +1095,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/coverage-v8@npm:^5.1.2":
+"@vitest/coverage-v8@npm:5.1.2":
   version: 5.1.2
   resolution: "@vitest/coverage-v8@npm:5.1.2"
   dependencies:
@@ -1117,7 +1117,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/eslint-plugin@npm:^1.6.28":
+"@vitest/eslint-plugin@npm:1.6.28":
   version: 1.6.28
   resolution: "@vitest/eslint-plugin@npm:1.6.28"
   dependencies:
@@ -1207,7 +1207,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"addressparser@npm:^1.0.1":
+"addressparser@npm:1.0.1":
   version: 1.0.1
   resolution: "addressparser@npm:1.0.1"
   checksum: 10/9b718b0e6e3312888d6b341f8c2cae72ad398a227dd44d3461c52745fa7add442151425f80ba5edb033c6b98587274f0f9bd8251b6755c033cf99ca4928b27e7
@@ -1561,7 +1561,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"esbuild@npm:^0.28.2":
+"esbuild@npm:0.28.2":
   version: 0.28.2
   resolution: "esbuild@npm:0.28.2"
   dependencies:
@@ -1657,7 +1657,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-config-prettier@npm:^10.1.9":
+"eslint-config-prettier@npm:10.1.9":
   version: 10.1.9
   resolution: "eslint-config-prettier@npm:10.1.9"
   peerDependencies:
@@ -1668,7 +1668,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-prettier@npm:^5.5.7":
+"eslint-plugin-prettier@npm:5.5.7":
   version: 5.5.7
   resolution: "eslint-plugin-prettier@npm:5.5.7"
   dependencies:
@@ -1714,7 +1714,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint@npm:^10.16.0":
+"eslint@npm:10.16.0":
   version: 10.16.0
   resolution: "eslint@npm:10.16.0"
   dependencies:
@@ -1930,7 +1930,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"generate-license-file@npm:^4.2.5":
+"generate-license-file@npm:4.2.5":
   version: 4.2.5
   resolution: "generate-license-file@npm:4.2.5"
   dependencies:
@@ -1981,7 +1981,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globals@npm:^17.15.0":
+"globals@npm:17.15.0":
   version: 17.15.0
   resolution: "globals@npm:17.15.0"
   checksum: 10/0051f5dfa091565380670fe3654eb062cc98b2db78855587d92489c9693d4b71fab107d26bee3951fffa65551d6afccfe16f8e66cd2859f05d813840c1dfbc07
@@ -2106,27 +2106,27 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "import-gpg@workspace:."
   dependencies:
-    "@actions/core": "npm:^3.0.1"
-    "@actions/exec": "npm:^3.0.0"
-    "@eslint/js": "npm:^10.0.1"
-    "@types/addressparser": "npm:^1.0.3"
-    "@types/node": "npm:^24.19.4"
-    "@typescript-eslint/eslint-plugin": "npm:^8.74.0"
-    "@typescript-eslint/parser": "npm:^8.74.0"
-    "@vitest/coverage-v8": "npm:^5.1.2"
-    "@vitest/eslint-plugin": "npm:^1.6.28"
-    addressparser: "npm:^1.0.1"
-    esbuild: "npm:^0.28.2"
-    eslint: "npm:^10.16.0"
-    eslint-config-prettier: "npm:^10.1.9"
-    eslint-plugin-prettier: "npm:^5.5.7"
-    generate-license-file: "npm:^4.2.5"
-    globals: "npm:^17.15.0"
-    openpgp: "npm:^6.3.3"
-    prettier: "npm:^3.10.2"
-    typescript: "npm:~6.0.3"
-    vite: "npm:^8.4.1"
-    vitest: "npm:^5.1.2"
+    "@actions/core": "npm:3.0.1"
+    "@actions/exec": "npm:3.0.0"
+    "@eslint/js": "npm:10.0.1"
+    "@types/addressparser": "npm:1.0.3"
+    "@types/node": "npm:24.19.4"
+    "@typescript-eslint/eslint-plugin": "npm:8.74.0"
+    "@typescript-eslint/parser": "npm:8.74.0"
+    "@vitest/coverage-v8": "npm:5.1.2"
+    "@vitest/eslint-plugin": "npm:1.6.28"
+    addressparser: "npm:1.0.1"
+    esbuild: "npm:0.28.2"
+    eslint: "npm:10.16.0"
+    eslint-config-prettier: "npm:10.1.9"
+    eslint-plugin-prettier: "npm:5.5.7"
+    generate-license-file: "npm:4.2.5"
+    globals: "npm:17.15.0"
+    openpgp: "npm:6.3.3"
+    prettier: "npm:3.10.2"
+    typescript: "npm:6.0.3"
+    vite: "npm:8.4.1"
+    vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
 
@@ -2747,7 +2747,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"openpgp@npm:^6.3.3":
+"openpgp@npm:6.3.3":
   version: 6.3.3
   resolution: "openpgp@npm:6.3.3"
   dependencies:
@@ -2939,7 +2939,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:^3.10.2":
+"prettier@npm:3.10.2":
   version: 3.10.2
   resolution: "prettier@npm:3.10.2"
   bin:
@@ -3359,7 +3359,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:~6.0.3":
+"typescript@npm:6.0.3":
   version: 6.0.3
   resolution: "typescript@npm:6.0.3"
   bin:
@@ -3369,7 +3369,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A~6.0.3#optional!builtin<compat/typescript>":
+"typescript@patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>":
   version: 6.0.3
   resolution: "typescript@patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"
   bin:
@@ -3430,7 +3430,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:^8.4.1":
+"vite@npm:8.4.1":
   version: 8.4.1
   resolution: "vite@npm:8.4.1"
   dependencies:
@@ -3490,7 +3490,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vitest@npm:^5.1.2":
+"vitest@npm:5.1.2":
   version: 5.1.2
   resolution: "vitest@npm:5.1.2"
   dependencies:
