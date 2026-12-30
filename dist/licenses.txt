@@ -3,7 +3,7 @@ https://www.npmjs.com/package/generate-license-file
 
 The following npm package may be included in this product:
 
- - openpgp@6.3.3
+ - openpgp@6.4.0
 
 This package contains the following license:
 

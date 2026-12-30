@@ -2194,7 +2194,7 @@ __metadata:
     eslint-plugin-prettier: "npm:5.5.7"
     generate-license-file: "npm:4.2.5"
     globals: "npm:17.15.0"
-    openpgp: "npm:6.3.3"
+    openpgp: "npm:6.4.0"
     prettier: "npm:3.10.2"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.1"
@@ -2819,9 +2819,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"openpgp@npm:6.3.3":
-  version: 6.3.3
-  resolution: "openpgp@npm:6.3.3"
+"openpgp@npm:6.4.0":
+  version: 6.4.0
+  resolution: "openpgp@npm:6.4.0"
   dependencies:
     eckey-utils: "npm:^0.7.14"
   peerDependencies:
@@ -2829,7 +2829,7 @@ __metadata:
   peerDependenciesMeta:
     "@openpgp/web-stream-tools":
       optional: true
-  checksum: 10/37cef4b53ef4ed677be409b33ce4914099b3587c760a3f748b13d80328585c2c866164edba99199ac7e267c3ddd814bd8de527aee0515aacb747498015455da0
+  checksum: 10/c703055aa614ca7ba7934678197f95e52aff791b88ce5f0c64cb213399e0d49ec8ac695ad06fb7c490e3499df54f353664bc0ac35a94d3a0f6b00b17bb05a601
   languageName: node
   linkType: hard
 
